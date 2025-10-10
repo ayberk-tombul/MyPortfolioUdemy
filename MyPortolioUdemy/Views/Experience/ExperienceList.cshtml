@@ -5,7 +5,7 @@
     Layout = "~/Views/Layout/Index.cshtml";
 }
 
-<div class="main-panel">
+
 	<div class="content">
 		<div class="container-fluid">
 			<h4 class="page-title">Deneyimler</h4>
@@ -17,7 +17,7 @@
 						</div>
 						<div class="card-body">
 							<div class="card-sub">
-								Deneyimlerle İlgili işlemleri aşağıdaki panelden yapabilirsiniz.:
+								Deneyimlerle İlgili işlemleri aşağıdaki panelden yapabilirsiniz.
 							</div>
 							<table class="table mt-3">
 								<thead>
@@ -31,56 +31,26 @@
 									</tr>
 								</thead>
 								<tbody>
-									<tr>
-										<td>1</td>
-										<td>Mark</td>
-										<td>Otto</td>
-										<td>mdo</td>
-									</tr>
-									<tr>
-										<td>2</td>
-										<td>Jacob</td>
-										<td>Thornton</td>
-										<td>fat</td>
-									</tr>
-									<tr>
-										<td>3</td>
-										<td colspan="2">Larry the Bird</td>
-										<td>twitter</td>
-									</tr>
+									@foreach(var item in Model)
+									{
+										<tr>
+											<td>@item.ExperienceId</td>
+											<td>@item.Head</td>
+											<td>@item.Title</td>
+											<td>@item.Date</td>
+											<td><a href = "/Experience/DeleteExperience/@item.ExperienceId" class="btn btn-danger">Sil</a></td>
+											<td><a href="/Experience/UpdateExperience/@item.ExperienceId" class="btn btn-success">Güncelle</a></td>
+										</tr>
+									}
 								</tbody>
 							</table>
+							<td><a href="/Experience/CreateExperience/" class="btn btn-primary">Yeni Tecrübe Giriş</a></td>
 						</div>
 					</div>
 				</div>
 			</div>
 		</div>
 	</div>
-	<footer class="footer">
-		<div class="container-fluid">
-			<nav class="pull-left">
-				<ul class="nav">
-					<li class="nav-item">
-						<a class="nav-link" href="http://www.themekita.com">
-							ThemeKita
-						</a>
-					</li>
-					<li class="nav-item">
-						<a class="nav-link" href="#">
-							Help
-						</a>
-					</li>
-					<li class="nav-item">
-						<a class="nav-link" href="https://themewagon.com/license/#free-item">
-							Licenses
-						</a>
-					</li>
-				</ul>
-			</nav>
-			<div class="copyright ml-auto">
-				2018, made with <i class="la la-heart heart text-danger"></i> by <a href="http://www.themekita.com">ThemeKita</a>
-			</div>
-		</div>
-	</footer>
-</div>
+
+
 
